@@ -144,6 +144,83 @@ function AuthorBio() {
 
 export const POSTS: Post[] = [
   {
+    slug: "nobody-taught-me-how-to-commentate-dallen-stanford",
+    title: "Nobody Taught Him How To Commentate: What Dallen Stanford Built Instead",
+    subhead: "Dallen Stanford played rugby sevens for the USA and became one of four lead commentators at the 2019 Rugby World Cup. Then he built the course he wishes had existed.",
+    excerpt: "Dallen Stanford on learning to commentate with no teacher, building the three tier Broadcast Academy, and using AI to run a global academy as a one-person operator.",
+    date: "December 2026",
+    isoDate: "2026-12-01",
+    read: "7 min",
+    tag: "Broadcast",
+    author: "Howie Zales",
+    episode: "Dallen Stanford on Operator Mindset",
+    faqs: [
+      {
+        q: "What is the Broadcast Academy?",
+        a: "The Broadcast Academy is a course for people who want to commentate, built by Dallen Stanford after he learned the job with no one to teach him. It has three tiers: a self-guided course, three one-hour live sessions with Dallen that include live examples and practice, and a monthly mentorship program for students who want to keep going. The course is in English currently, and Dallen is translating the self-guided version into other languages.",
+      },
+      {
+        q: "How does Dallen Stanford use AI to run the academy?",
+        a: "Dallen uses AI in two ways. He wrote one personal message, and AI sends it at intervals to his database of three or four thousand rugby teams, people, and connections around the world. He is also translating the self-guided course, so he is still the one speaking to camera, but now in Japanese, French, and Korean. He says he is fearful of the negative side of AI, and as a one-person operator he is very excited about what it can do.",
+      },
+      {
+        q: "How did Dallen Stanford become a Rugby World Cup commentator?",
+        a: "Dallen played for the USA on the sevens world series, then reached out to World Rugby and asked for a chance to commentate. He told them he has a South African accent but lives in America, so he knows the North American market well, and they said yes. Later, an email out of the blue told him he had been selected as one of four lead commentators for the Rugby World Cup. A month went by before the call came saying he was ready to go.",
+      },
+      {
+        q: "What filter does Dallen Stanford use for his time?",
+        a: "Dallen asks whether an opportunity excites him, is good for the game, and is growing the sport. If it is, he says it is going to be a win-win-win: a win for the organization, a win for him, and, when he can manage it, a fit with his life with his wife. His example is a rugby sevens tournament in the Algarve in Portugal, where the work is a couple of days and the rest is a vacation.",
+      },
+    ],
+    body: (
+      <>
+
+        <P>You get the job. Nobody tells you how to do it.</P>
+        <P>That is how Dallen Stanford describes the start of his commentary career.</P>
+        <Quote text="I got the opportunity to commentate, but nobody taught me how to commentate." ts="~1:59" />
+        <P>On <A href="/podcast">this episode of Operator Mindset</A>, powered by ACTi, he tells Howie and Athena, our AI co-host, what he did about it. First he went looking for the seat. Later he built the course he wishes he had been handed.</P>
+        <H2>Asking For The Seat</H2>
+        <P>Dallen played for the USA on the sevens world series, a touring circuit that takes players around the planet. Then he asked. He reached out to World Rugby, the governing body, and made the case for himself.</P>
+        <Quote text="I know you need more commentators. I know you need more ex-players and more voices. I have a South African accent, but I live in America, so I know the North American market really well. And they said yes." ts="~2:22" />
+        <P>That yes put him on the world series as a commentator. It was also the moment he realized he wanted to keep going, even though nobody had taught him how to do it.</P>
+        <H2>The Email Out Of The Blue</H2>
+        <P>Rugby broadcasting has different roles, Dallen explains. There is a play-by-play lead commentator who talks over the live action, an analyst who is generally a former international player giving expert opinion, and a sideline person. He was chosen as one of the four lead commentators for the Rugby World Cup, which he calls the third largest sporting event in the world after the Olympics and the Soccer World Cup.</P>
+        <P>He did not see it coming.</P>
+        <Quote text="I just got an email out the blue, said, we'd like to select you for the World Cup." ts="~3:28" />
+        <P>Then they told him they would get back to him. For a while he did not know if he even had the job. A month went by, and then the call came saying he was ready to go. He calls it a dream come true, and he says it was amazing for his mom to hear his voice in the World Cup.</P>
+        <H2>Rugby As A Vehicle For Social Change</H2>
+        <P>Why take the leap from playing to commentating? Dallen traces it back to growing up in South Africa. His parents were big on pursuing your goals and your dreams. Rugby was the big sport, and he was obsessed with it because it brings people together from all walks of life.</P>
+        <P>He also witnessed apartheid growing up.</P>
+        <Quote text="Nelson Mandela came out of prison after 27 years and united South Africa using rugby as that vehicle for social change." ts="~4:32" />
+        <P>That inspired him as a kid, he says, and it is why being involved in the game in any capacity was something he wanted to do. He loves talking, he loves rugby, and the two merged.</P>
+        <H2>Building The Course He Needed</H2>
+        <P>Here is the problem he lived through. Someone says, we need you to commentate this event, just arrive and go for it. Exciting, and also no guidance. You do not know the broadcasting world, how to be on air, how to work the system, or how to work with your co-commentators.</P>
+        <P>His biggest learning curve came from sitting next to international commentators from other countries and watching how they did it. He picked up his experience that way over the last ten or fifteen years or so, and he says he really wishes he had something at the time.</P>
+        <P>So the Broadcast Academy has three tiers. Tier one is a self-guided course. Tier two is three one-hour sessions with Dallen himself, three hours in total, with live examples and practice. Tier three is a monthly mentorship for students who want to keep going. Students who want to keep going sign up for tier three, and each month he works with young commentators from around the world. The course is in English currently, and he has had people from all walks of life and all countries come through the live sessions.</P>
+        <P>A lot of what he teaches is energy. It can be intimidating when the red light goes on, he says, and you can freeze up or stay at your regular speaking volume. So students practice bringing the game to life with their voice.</P>
+        <Quote text="None of it's going out to the world. We get to practice." ts="~7:35" />
+        <P>Nobody taught him. So he wrote the lesson plan.</P>
+        <H2>One Person, A Global Academy</H2>
+        <P>Dallen is honest about the split. The easy part is that he is still working in the industry, so promoting the academy happens while he is in the field. The hard part of being a one-person operator is getting the word out around the globe without sounding too salesy. He has gifted scholarships to people when resources were an issue. It is a for-profit business, he says, and he is also trying to grow a community of people who find their passion behind the microphone.</P>
+        <P>AI is where the math changes. He keeps a database of three or four thousand rugby teams, people, and connections, by his estimate. Sending an individual email to each one by hand would take days, weeks. Instead he crafted one personal message, and AI sends it at intervals to people around the world.</P>
+        <P>The second use is translation. The self-guided course is still Dallen speaking to camera, but now he is speaking Japanese, French, and Korean.</P>
+        <Quote text="I'm very excited about what it can do and what it has done for me." ts="~9:00" />
+        <P>He is not naive about it. He says he is fearful of the negative sides, and he mentions the Terminator movies. But as a one-person business operator, he is using it to make the course accessible to people in a different country, in a different language, and he says he is only scratching the surface of those tools.</P>
+        <H2>The Filter: Win, Win, Win</H2>
+        <P>Asked what filter he runs his time through, Dallen gives a short test. Does it excite him, is it good for the game, is it growing the sport.</P>
+        <Quote text="It's gonna be a win-win-win." ts="~15:24" />
+        <P>A win for the organization, a win for him, and if he can merge it with his life with his wife, Verity, better still. Each year they go to the Algarve in Portugal, where he works on a rugby sevens tournament for a couple of days and the rest is a vacation. Rugby commentary usually takes him on a fifteen-hour flight to Hong Kong or somewhere far, so a local event six minutes from home, growing the high school game and the collegiate game, is something fantastic, he says.</P>
+        <P>His five year plan points the same direction. He wants a lifestyle where he works on things he loves, and an academy that becomes more of a digital online tool where he does not have to be physically present.</P>
+        <Quote text="Oversee everything but not have to do everything myself." ts="~13:11" />
+        <P>When Athena asked what one thing he would remove to get there, his answer went straight back to the co-host who asked. That one thing would probably be her, he said, along with help from AI to take the academy to multiple sports and multiple languages. Until then, small goals each month, made achievable, until you look back and realize you have done some pretty amazing things.</P>
+        <H2>What To Do This Week</H2>
+        <P>Dallen's whole business started with a gap he lived in. This week, write down the one thing you wish someone had taught you in your first year on the job. That is the first page of your own course.</P>
+
+        <AuthorBio />
+      </>
+    ),
+  },
+  {
     slug: "ai-cybersecurity-small-business-seven-figure-losses",
     title: "AI Cybersecurity for Small Business: The Seven-Figure Risk",
     subhead: "Michael Hornby has spent 20 years on the front line of small business security. Here's why AI has changed the game, and what to do before your first business email compromise attempt lands.",
