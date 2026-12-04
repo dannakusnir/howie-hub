@@ -5,31 +5,77 @@ import { useState } from "react";
 import KineticHeadline, { KineticKicker } from "./KineticHeadline";
 import ConsentCheckbox from "./ConsentCheckbox";
 
-type Intent = "podcast" | "speaking" | "interview";
+export type Intent = "podcast" | "speaking" | "coaching" | "interview";
 
-const INTENTS: { id: Intent; label: string; kicker: string; desc: string }[] = [
-  {
-    id: "podcast",
+type IntentCopy = {
+  label: string;
+  kicker: string;
+  desc: string;
+  outlet: string;
+  date: string;
+  audience: string;
+  pitch: string;
+};
+
+/**
+ * Every intent must define every field. A Record over the union makes a new
+ * intent without its copy a build error instead of a blank placeholder.
+ */
+const COPY: Record<Intent, IntentCopy> = {
+  podcast: {
     label: "Host Howie on your podcast",
     kicker: "As Guest",
     desc: "You run a show. You want Howie across the desk from you. Broadcast, business, AI, operations, twenty-five years of on set stories.",
+    outlet: "Podcast name",
+    date: "Recording date range",
+    audience: "Audience size",
+    pitch: "What's the angle? What do you want him to talk about?",
   },
-  {
-    id: "speaking",
+  speaking: {
     label: "Book Howie to speak",
     kicker: "Speaking",
-    desc: "Keynote, panel, fireside chat, industry event. Topics: operator mindset, AI in business, broadcast innovation, leadership. For founders, media companies, IATSE conferences, tech gatherings.",
+    desc: "Keynote, panel, fireside chat, commencement, live webinar. Topics: operator mindset, AI in business, leading under live pressure, turning roadblocks into fuel.",
+    outlet: "Event or organization",
+    date: "Event date",
+    audience: "Who is in the room, and how many",
+    pitch: "Session topic + why Howie fits your audience",
   },
-  {
-    id: "interview",
+  coaching: {
+    label: "Apply for coaching",
+    kicker: "Coaching",
+    desc: "One to one for founders and operators, or a program for your leadership team. Howie reads every application himself.",
+    outlet: "Company",
+    date: "When do you want to start?",
+    audience: "Just you, or a team? How many people?",
+    pitch: "Where are you stuck right now?",
+  },
+  interview: {
     label: "Press or interview request",
     kicker: "Press",
     desc: "Article, quote, interview, documentary appearance. Reach out with the outlet, the angle, and the deadline.",
+    outlet: "Publication or outlet",
+    date: "Publication deadline",
+    audience: "Circulation",
+    pitch: "The angle + questions you'd send",
   },
-];
+};
 
-export default function BookHowieForm() {
-  const [intent, setIntent] = useState<Intent>("podcast");
+const INTENT_ORDER: Intent[] = ["podcast", "speaking", "coaching", "interview"];
+
+type BookHowieFormProps = {
+  defaultIntent?: Intent;
+  title?: string;
+  greenWords?: string[];
+  intro?: string;
+};
+
+export default function BookHowieForm({
+  defaultIntent = "podcast",
+  title = "Put Howie on your show. Or your stage.",
+  greenWords = ["howie."],
+  intro = "He does not read from a bio. He tells you what happened. Pick the channel that fits.",
+}: BookHowieFormProps = {}) {
+  const [intent, setIntent] = useState<Intent>(defaultIntent);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -45,7 +91,7 @@ export default function BookHowieForm() {
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const current = INTENTS.find((i) => i.id === intent)!;
+  const current = COPY[intent];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,7 +106,7 @@ export default function BookHowieForm() {
           ...form,
           source: `book-howie-${intent}`,
           consent,
-          pitch: `[${current.label}] ${form.pitch}\n\nOutlet: ${form.outlet}\nRole: ${form.role}\nDate/Deadline: ${form.date}\nAudience/Reach: ${form.audience}`,
+          pitch: `[${current.label}] ${form.pitch}\n\n${current.outlet}: ${form.outlet}\nRole: ${form.role}\n${current.date}: ${form.date}\n${current.audience}: ${form.audience}`,
         }),
       });
       if (!res.ok) {
@@ -93,10 +139,10 @@ export default function BookHowieForm() {
           </KineticKicker>
           <KineticHeadline
             className="text-4xl md:text-6xl font-black tracking-[-0.03em] leading-[0.95] mb-6"
-            greenWords={["howie."]}
+            greenWords={greenWords}
             as="h2"
           >
-            {"Put Howie on your show. Or your stage."}
+            {title}
           </KineticHeadline>
           <motion.p
             initial={{ opacity: 0 }}
@@ -105,16 +151,17 @@ export default function BookHowieForm() {
             transition={{ delay: 0.4 }}
             className="text-lg text-text-dim leading-8 max-w-2xl mx-auto"
           >
-            He does not read from a bio. He tells you what happened. Pick the
-            channel that fits.
+            {intro}
           </motion.p>
         </div>
 
         {/* Intent selector */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-10">
-          {INTENTS.map((i) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
+          {INTENT_ORDER.map((id) => ({ id, ...COPY[id] })).map((i) => (
             <button
               key={i.id}
+              type="button"
+              aria-pressed={intent === i.id}
               onClick={() => setIntent(i.id)}
               className={`text-left rounded-2xl p-6 border transition-all duration-300 ${
                 intent === i.id
@@ -202,13 +249,7 @@ export default function BookHowieForm() {
             />
             <input
               type="text"
-              placeholder={
-                intent === "podcast"
-                  ? "Podcast name"
-                  : intent === "speaking"
-                  ? "Event or conference"
-                  : "Publication or outlet"
-              }
+              placeholder={current.outlet}
               value={form.outlet}
               onChange={(e) => setForm({ ...form, outlet: e.target.value })}
               className="bg-white/[0.03] border border-white/8 focus:border-green/50 rounded-xl px-5 py-4 text-white text-sm placeholder:text-white/25 outline-none transition-colors"
@@ -222,38 +263,20 @@ export default function BookHowieForm() {
             />
             <input
               type="text"
-              placeholder={
-                intent === "podcast"
-                  ? "Recording date range"
-                  : intent === "speaking"
-                  ? "Event date"
-                  : "Publication deadline"
-              }
+              placeholder={current.date}
               value={form.date}
               onChange={(e) => setForm({ ...form, date: e.target.value })}
               className="bg-white/[0.03] border border-white/8 focus:border-green/50 rounded-xl px-5 py-4 text-white text-sm placeholder:text-white/25 outline-none transition-colors"
             />
             <input
               type="text"
-              placeholder={
-                intent === "podcast"
-                  ? "Audience size"
-                  : intent === "speaking"
-                  ? "Expected audience"
-                  : "Circulation"
-              }
+              placeholder={current.audience}
               value={form.audience}
               onChange={(e) => setForm({ ...form, audience: e.target.value })}
               className="bg-white/[0.03] border border-white/8 focus:border-green/50 rounded-xl px-5 py-4 text-white text-sm placeholder:text-white/25 outline-none transition-colors"
             />
             <textarea
-              placeholder={
-                intent === "podcast"
-                  ? "What's the angle? What do you want him to talk about?"
-                  : intent === "speaking"
-                  ? "Session topic + why Howie fits your audience"
-                  : "The angle + questions you'd send"
-              }
+              placeholder={current.pitch}
               value={form.pitch}
               onChange={(e) => setForm({ ...form, pitch: e.target.value })}
               rows={4}

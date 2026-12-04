@@ -18,7 +18,8 @@ const LINKS = {
   ],
   work: [
     { name: "Get on the Show", href: "/contact" },
-    { name: "Book Howie · Speaking", href: "/contact" },
+    { name: "Book Howie · Speaking", href: "/speaking" },
+    { name: "Coaching", href: "/coaching" },
     { name: "Cyber Webinar", href: "https://cyber-webinar.vercel.app" },
     { name: "Meet Athena", href: "/athena" },
     { name: "Press Kit · Bios · Headshots", href: "/press" },

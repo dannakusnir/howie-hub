@@ -5,11 +5,14 @@ const BASE = "https://howiezales.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const LEGAL_ROUTES = ["/privacy", "/terms"];
+  const NEW_ROUTES = ["/speaking", "/coaching"];
 
   const staticRoutes = [
     "",
     "/vision",
     "/work",
+    "/speaking",
+    "/coaching",
     "/podcast",
     "/athena",
     "/press",
@@ -20,7 +23,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${BASE}${path}`,
     lastModified: LEGAL_ROUTES.includes(path)
       ? new Date("2026-08-24")
-      : new Date("2026-07-08"),
+      : NEW_ROUTES.includes(path)
+        ? new Date("2026-12-04")
+        : new Date("2026-07-08"),
     changeFrequency: LEGAL_ROUTES.includes(path)
       ? ("yearly" as const)
       : ("weekly" as const),

@@ -5,12 +5,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-const navItems = [
+/** `wideOnly` items drop out of the desktop bar below xl so it never wraps. They stay in the mobile menu and the footer. */
+const navItems: { label: string; href: string; wideOnly?: boolean }[] = [
   { label: "Vision", href: "/vision" },
   { label: "Work", href: "/work" },
+  { label: "Speaking", href: "/speaking" },
+  { label: "Coaching", href: "/coaching" },
   { label: "Podcast", href: "/podcast" },
   { label: "Athena", href: "/athena" },
-  { label: "Press", href: "/press" },
+  { label: "Press", href: "/press", wideOnly: true },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
@@ -46,7 +49,7 @@ export default function Header() {
             <span className="font-mono text-xs tracking-[0.3em] text-green font-bold uppercase">
               HZ
             </span>
-            <span className="hidden sm:inline text-white/60 font-mono text-[10px] tracking-[0.3em] uppercase group-hover:text-white/90 transition-colors">
+            <span className="hidden sm:inline lg:hidden xl:inline whitespace-nowrap text-white/60 font-mono text-[10px] tracking-[0.3em] uppercase group-hover:text-white/90 transition-colors">
               Howie Zales
             </span>
           </Link>
@@ -56,7 +59,7 @@ export default function Header() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="hidden md:flex items-center gap-8"
+          className="hidden lg:flex items-center gap-5 xl:gap-8"
         >
           {navItems.map((item) => {
             const active = pathname === item.href;
@@ -65,8 +68,8 @@ export default function Header() {
                 key={item.label}
                 href={item.href}
                 className={`relative text-xs font-mono tracking-[0.2em] uppercase transition-colors duration-300 ${
-                  active ? "text-green" : "text-white/60 hover:text-green"
-                }`}
+                  item.wideOnly ? "hidden xl:inline" : ""
+                } ${active ? "text-green" : "text-white/60 hover:text-green"}`}
               >
                 {item.label}
                 {active && (
@@ -81,7 +84,7 @@ export default function Header() {
           })}
           <Link
             href="/contact"
-            className="border border-green/50 text-green hover:bg-green hover:text-black px-4 py-2 rounded-full text-[11px] font-mono font-bold tracking-[0.2em] uppercase transition-all duration-300"
+            className="whitespace-nowrap border border-green/50 text-green hover:bg-green hover:text-black px-4 py-2 rounded-full text-[11px] font-mono font-bold tracking-[0.2em] uppercase transition-all duration-300"
           >
             Get on the Show
           </Link>
@@ -89,7 +92,7 @@ export default function Header() {
 
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden flex flex-col gap-1.5 z-50"
+          className="lg:hidden flex flex-col gap-1.5 z-50"
           aria-label="Toggle menu"
         >
           <motion.span
@@ -112,7 +115,7 @@ export default function Header() {
         animate={
           menuOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }
         }
-        className="md:hidden overflow-hidden bg-black/95 backdrop-blur-lg border-t border-white/5"
+        className="lg:hidden overflow-hidden bg-black/95 backdrop-blur-lg border-t border-white/5"
       >
         <div className="flex flex-col items-end gap-5 px-6 py-8">
           {navItems.map((item) => {

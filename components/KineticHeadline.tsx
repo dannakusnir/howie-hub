@@ -39,7 +39,7 @@ export default function KineticHeadline({
           return (
             <span
               key={`w-${i}`}
-              className="inline-block overflow-hidden align-bottom"
+              className="inline-block overflow-hidden align-bottom pb-[0.14em] -mb-[0.14em]"
               aria-hidden="true"
             >
               <motion.span

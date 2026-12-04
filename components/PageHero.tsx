@@ -5,7 +5,16 @@ import Link from "next/link";
 import KineticHeadline, { KineticKicker } from "./KineticHeadline";
 import AudioWaveform from "./AudioWaveform";
 
-type Variant = "vision" | "work" | "podcast" | "athena" | "press" | "blog" | "contact";
+type Variant =
+  | "vision"
+  | "work"
+  | "podcast"
+  | "athena"
+  | "press"
+  | "blog"
+  | "contact"
+  | "speaking"
+  | "coaching";
 
 export default function PageHero({
   kicker,
@@ -131,6 +140,46 @@ export default function PageHero({
               }}
             />
           ))}
+        </div>
+      )}
+
+      {variant === "speaking" && (
+        <>
+          {/* Follow spot from the grid, landing where the headline sits */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                "conic-gradient(from 180deg at 72% -10%, transparent 0deg, rgba(255,255,255,0.055) 12deg, rgba(255,255,255,0.02) 24deg, transparent 32deg)",
+              maskImage: "linear-gradient(to bottom, black 30%, transparent 95%)",
+              WebkitMaskImage: "linear-gradient(to bottom, black 30%, transparent 95%)",
+            }}
+          />
+        </>
+      )}
+      {variant === "coaching" && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-6 md:inset-x-16 bottom-8 pointer-events-none hidden md:block"
+        >
+          <div className="relative max-w-7xl mx-auto flex items-end justify-between">
+            {Array.from({ length: 12 }).map((_, i) => (
+              <div key={i} className="flex flex-col items-center gap-2">
+                <span
+                  className={`w-px ${i === 0 ? "h-8 bg-green" : "h-4 bg-white/20"}`}
+                />
+                <span
+                  className={`font-mono text-[9px] tracking-[0.2em] ${
+                    i === 0 ? "text-green" : "text-white/25"
+                  }`}
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </div>
+            ))}
+            <div className="absolute left-0 right-0 bottom-[22px] h-px bg-white/10" />
+          </div>
         </div>
       )}
 

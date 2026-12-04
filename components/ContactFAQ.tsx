@@ -11,7 +11,18 @@ const FAQ = [
   },
   {
     q: "Can I book Howie for a keynote outside of New York?",
-    a: "Yes. He speaks nationally on operator mindset, AI in business, broadcast innovation, and leadership. For the right event, internationally. Travel is factored into the booking. Keynotes, fireside chats, and panels all available.",
+    a: (
+      <>
+        Yes. He speaks nationally on operator mindset, AI in business, broadcast
+        innovation, and leadership. For the right event, internationally. Travel
+        is factored into the booking. Keynotes, fireside chats, and panels all
+        available. See the talks and book at{" "}
+        <a href="/speaking" className="text-green hover:underline">
+          /speaking
+        </a>
+        .
+      </>
+    ),
   },
   {
     q: "What is the process to get on Operator Mindset as a guest?",
